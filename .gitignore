@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Data file written by the demo / menu
+blood_bank_data.json
+
+# Editors and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
