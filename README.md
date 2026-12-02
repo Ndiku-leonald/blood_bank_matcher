@@ -38,7 +38,8 @@ right bags using interchangeable matching strategies.
 * Stock summary per blood type, **low-stock alerts** and automatic discarding of expired bags.
 * **Save and load** the whole bank to a JSON file.
 * An interactive **menu** for daily use and a scripted **demo** for presentations.
-* **74 automated unit tests**.
+* Request history per patient and lookup of any blood unit by ID.
+* **84 automated unit tests**.
 
 ---
 
@@ -91,6 +92,7 @@ blood_bank_matcher/
 ├── tests/                          # unittest test suite
 └── docs/
     ├── uml_class_diagram.png
+    ├── blood_type_compatibility.md
     ├── blood_unit_lifecycle.md
     └── request_workflow.md
 ```
@@ -133,6 +135,7 @@ python -m unittest discover tests -v
 ![UML class diagram](docs/uml_class_diagram.png)
 
 Multiplicity is written as **1 : N** (one-to-many). See also
+[blood type compatibility](docs/blood_type_compatibility.md),
 [blood unit life cycle](docs/blood_unit_lifecycle.md) and
 [request workflow](docs/request_workflow.md).
 
@@ -153,9 +156,23 @@ Multiplicity is written as **1 : N** (one-to-many). See also
 
 ## Contributing
 
-Each member works on their own module on a separate branch:
+Every member works on **their own branch**, named after them. Nothing goes on `main`
+until the whole team has finished and reviewed the work.
 
-1. `git checkout -b feature/<what-you-are-adding>`
-2. Add or change your file, then `git add <file>` and `git commit -m "Clear message"`
-3. `git push -u origin feature/<what-you-are-adding>`
-4. Open a pull request into `main` on GitHub and merge it after review.
+| Member | Branch |
+|--------|--------|
+| Ndikuryayo Leonald | `leonald` |
+| Kanaabi Fred | `fred` |
+| Stecia Kakande Nabuyinza | `stecia` |
+| Loku David Anthony | `david` |
+| Andia Rose Christiana | `rose` |
+| Elimu Brian Joshua | `brian` |
+
+Workflow:
+
+1. `git checkout -b <your-branch>` (first time only), afterwards `git checkout <your-branch>`
+2. Add one file or change at a time: `git add <file>` then `git commit -m "Clear message"`
+3. `git push -u origin <your-branch>`
+4. Larger changes can be made on a small feature branch (for example `leonald/find-unit`)
+   and brought into your own branch with a pull request.
+5. When everyone is done, each personal branch is merged into `main` with a pull request.
