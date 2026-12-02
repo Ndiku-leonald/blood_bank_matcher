@@ -64,6 +64,15 @@ class BloodType:
         """Sorted list of donor codes this recipient can accept."""
         return sorted(self._CAN_RECEIVE_FROM[self.__code])
 
+    def compatible_recipient_codes(self):
+        """Sorted list of recipient codes that can safely receive THIS type."""
+        return sorted(code for code, donors in self._CAN_RECEIVE_FROM.items() if self.__code in donors)
+
+    @classmethod
+    def all_types(cls):
+        """Every valid blood type as a BloodType object, in the standard order."""
+        return [cls(code) for code in cls.VALID_TYPES]
+
     @property
     def is_universal_donor(self):
         return self.__code == "O-"
