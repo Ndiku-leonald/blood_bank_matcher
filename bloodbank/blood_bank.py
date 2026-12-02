@@ -111,6 +111,17 @@ class BloodBank:
         except KeyError:
             raise BloodBankError(f"No patient with ID {patient_id}.") from None
 
+    def find_unit(self, unit_id):
+        try:
+            return self.__stock[str(unit_id).strip().upper()]
+        except KeyError:
+            raise BloodBankError(f"No blood unit with ID {unit_id}.") from None
+
+    def requests_for(self, patient_id):
+        """Every request made for one patient, oldest first (request history)."""
+        patient = self.find_patient(patient_id)
+        return [r for r in self.__requests if r.patient is patient]
+
     # ------------------------------------------------------------------ stock in
     def collect_donation(self, donor_id, volume_ml, on_date):
         """Take blood from a registered, eligible donor and put the bag in stock."""
